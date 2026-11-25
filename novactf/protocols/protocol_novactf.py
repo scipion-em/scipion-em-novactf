@@ -40,7 +40,7 @@ from imod import utils as imodUtils
 from novactf import Plugin
 from pyworkflow.utils import Message, cyanStr, makePath, redStr, envVarOn, cleanPath
 from tomo.objects import Tomogram, SetOfTomograms
-from tomo.utils import getCommonTsAndCtfElements
+from tomo.utils import getPresentAcqOrdersTsAndCtf
 
 logger = logging.getLogger(__name__)
 
@@ -215,7 +215,7 @@ class ProtNovaCtf(EMProtocol):
         try:
             ts = self.tsDict[tsId]
             ctf = self.ctfDict[tsId]
-            presentAcqOrders = getCommonTsAndCtfElements(ts, ctf)
+            presentAcqOrders = getPresentAcqOrdersTsAndCtf(ts, ctf)
             if len(presentAcqOrders) == 0:
                 raise Exception(f'tsId = {tsId} -> No common acquisition orders found between the '
                                 f'tilt-series and the CTF.')
